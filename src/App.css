@@ -30,7 +30,7 @@
 .brand-mark {
   align-items: center;
   border: 1px solid var(--gold);
-  color: var(--gold);
+  color: #f0c797;
   display: inline-flex;
   font-family: Georgia, serif;
   font-size: 22px;
@@ -96,17 +96,55 @@
 
 .hero {
   align-items: center;
+  background-image: url('/images/hero.jpeg');
   background-position: center 54%;
   background-size: cover;
   color: #fff;
   display: flex;
   min-height: min(660px, 76vw);
+  overflow: hidden;
   padding: 70px clamp(24px, 12vw, 190px);
   position: relative;
 }
 
+.hero-video {
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  object-position: center 54%;
+  position: absolute;
+  width: 100%;
+  z-index: 0;
+}
+
+.hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(21, 48, 40, .88) 0%, rgba(21, 48, 40, .62) 44%, rgba(21, 48, 40, .16) 100%),
+    linear-gradient(0deg, rgba(21, 48, 40, .34), transparent 55%);
+  inset: 0;
+  position: absolute;
+  z-index: 1;
+}
+
 .hero-content {
   max-width: 650px;
+  position: relative;
+  text-shadow: 0 2px 18px rgba(12, 30, 24, .52);
+  z-index: 2;
+}
+
+.hero-note {
+  z-index: 2;
+}
+
+.hero h1,
+.hero-copy,
+.hero .eyebrow-light {
+  color: #fff;
+}
+
+.hero h1 em {
+  color: #f0c797;
 }
 
 .eyebrow {
@@ -119,7 +157,7 @@
 }
 
 .eyebrow-light {
-  color: #e2c99e;
+  color: #f0c797;
 }
 
 h1,
@@ -180,7 +218,7 @@ h2 em {
 }
 
 .button-gold:hover {
-  background: #e2c99e;
+  background: #dda578;
 }
 
 .hero-note {
@@ -352,8 +390,32 @@ h2 em {
   text-decoration: none;
 }
 
+.space-card {
+  animation: card-reveal 700ms ease-out both;
+}
+
+.space-card:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.space-card:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+@keyframes card-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .space-card::after {
-  background: linear-gradient(0deg, rgba(20, 29, 42, .75), transparent 58%);
+  background: linear-gradient(0deg, rgba(21, 48, 40, .82), transparent 58%);
   content: '';
   inset: 0;
   position: absolute;
@@ -367,7 +429,7 @@ h2 em {
 }
 
 .space-card:hover img {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .space-number,
@@ -377,7 +439,7 @@ h2 em {
 }
 
 .space-number {
-  color: #e2c99e;
+  color: #f0c797;
   font-size: 10px;
   left: 22px;
   letter-spacing: 0.12em;
@@ -396,7 +458,7 @@ h2 em {
 }
 
 .space-title span {
-  color: #e2c99e;
+  color: #f0c797;
   font-family: var(--font-body);
   font-size: 15px;
 }
@@ -450,7 +512,7 @@ h2 em {
 }
 
 .collaboration-image {
-  background-image: url('https://templatekit.brothergrounds.com/astana/wp-content/uploads/sites/6/2020/12/Image-EUJ2759.jpg');
+  background-image: url('/images/collaboration.jpeg');
   background-position: center;
   background-size: cover;
   min-height: 630px;
@@ -612,6 +674,20 @@ h2 em {
   width: 1px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-video {
+    display: none;
+  }
+
+  .space-card {
+    animation: none;
+  }
+
+  .space-card img {
+    transition: none;
+  }
+}
+
 @media (max-width: 800px) {
   .site-header {
     min-height: 74px;
@@ -631,7 +707,7 @@ h2 em {
   .navigation {
     align-items: stretch;
     background: var(--paper);
-    box-shadow: 0 12px 20px rgba(20, 29, 42, .09);
+    box-shadow: 0 12px 20px rgba(29, 61, 52, .12);
     display: none;
     flex-direction: column;
     gap: 0;

@@ -4,12 +4,12 @@ import './App.css'
 const currentYear = new Date().getFullYear()
 
 const photos = {
-  hero: 'https://templatekit.brothergrounds.com/astana/wp-content/uploads/sites/6/2020/12/Image-PULDYE5.jpg',
-  home: 'https://templatekit.brothergrounds.com/astana/wp-content/uploads/sites/6/2020/12/Image-PDZCRJV.jpg',
-  interior: 'https://templatekit.brothergrounds.com/astana/wp-content/uploads/sites/6/2020/12/Image-P2DGAD8.jpg',
-  garden: 'https://templatekit.brothergrounds.com/astana/wp-content/uploads/sites/6/2020/12/Image-PWH4FPG.jpg',
-  location: 'https://templatekit.brothergrounds.com/astana/wp-content/uploads/sites/6/2020/12/Image-P2DGAD8.jpg',
-  building: 'https://templatekit.brothergrounds.com/astana/wp-content/uploads/sites/6/2020/12/Image-7AS7RFB.jpg',
+  hero: '/images/hero.jpeg',
+  home: '/images/home.jpeg',
+  interior: '/images/interior.jpeg',
+  garden: '/images/garden.jpeg',
+  location: '/images/location.jpeg',
+  building: '/images/building.jpeg',
 }
 
 const highlights = [
@@ -92,9 +92,9 @@ function App() {
   return (
     <>
       <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="Astana — início" onClick={closeMenu}>
-          <span className="brand-mark" aria-hidden="true">A</span>
-          <span>ASTANA<span className="brand-subtitle">IMÓVEIS &amp; PROJETOS</span></span>
+        <a className="brand" href="#inicio" aria-label="Nativa Imobiliaria — início" onClick={closeMenu}>
+          <span className="brand-mark" aria-hidden="true">N</span>
+          <span>NATIVA IMOBILIARIA<span className="brand-subtitle">IMÓVEIS &amp; PROJETOS</span></span>
         </a>
 
         <button
@@ -122,8 +122,20 @@ function App() {
         <section
           className="hero"
           id="inicio"
-          style={{ backgroundImage: `linear-gradient(90deg, rgba(20, 29, 42, .78), rgba(20, 29, 42, .2)), url("${photos.hero}")` }}
         >
+          <video
+            className="hero-video"
+            poster={photos.hero}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          >
+            <source src="/videos/hero.mp4" type="video/mp4" />
+          </video>
+          <div className="hero-overlay" aria-hidden="true" />
           <div className="hero-content">
             <p className="eyebrow eyebrow-light">Imóveis e projetos com propósito</p>
             <h1>Um lugar para chamar de <em>seu.</em></h1>
@@ -143,7 +155,7 @@ function App() {
               Acreditamos que bons espaços começam com boas conversas. Por isso, reunimos
               experiência, cuidado e soluções práticas para acompanhar você em cada decisão.
             </p>
-            <a className="text-link" href="#contato">Conheça a Astana <span aria-hidden="true">→</span></a>
+            <a className="text-link" href="#contato">Conheça a Nativa Imobiliaria <span aria-hidden="true">→</span></a>
             <div className="highlight-row">
               {highlights.map((item) => (
                 <div className="highlight" key={item.label}>
@@ -257,12 +269,12 @@ function App() {
 
       <footer className="site-footer">
         <a className="brand brand-footer" href="#inicio">
-          <span className="brand-mark" aria-hidden="true">A</span>
-          <span>ASTANA<span className="brand-subtitle">IMÓVEIS &amp; PROJETOS</span></span>
+          <span className="brand-mark" aria-hidden="true">N</span>
+          <span>NATIVA IMOBILIARIA<span className="brand-subtitle">IMÓVEIS &amp; PROJETOS</span></span>
         </a>
         <p>Espaços com propósito. Relações para a vida.</p>
         <a className="footer-top" href="#inicio">Voltar ao topo ↑</a>
-        <small>© {currentYear} Astana. Todos os direitos reservados.</small>
+        <small>© {currentYear} Nativa Imobiliaria. Todos os direitos reservados.</small>
       </footer>
     </>
   )
