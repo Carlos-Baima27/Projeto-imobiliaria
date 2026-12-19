@@ -1,0 +1,97 @@
+.collaboration {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.75);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.collaboration-image {
+  background-image: url('/images/collaboration.jpeg');
+  background-position: center;
+  background-size: cover;
+  min-height: 630px;
+}
+
+.collaboration-copy {
+  align-self: center;
+  max-width: 600px;
+  padding: 90px clamp(35px, 8vw, 125px);
+}
+
+.collaboration h2 {
+  color: #fff;
+  font-size: clamp(34px, 4vw, 53px);
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+  margin-bottom: 22px;
+}
+
+.collaboration-copy > p:not(.eyebrow) {
+  font-size: 12px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+  max-width: 430px;
+}
+
+.faq-item {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.faq-item button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-body);
+  font-size: 11px;
+  justify-content: space-between;
+  padding: 18px 0;
+  text-align: left;
+  width: 100%;
+}
+
+.faq-item button span {
+  color: var(--gold);
+  font-size: 19px;
+  margin-left: 12px;
+}
+
+.faq-item p {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  line-height: 1.8;
+  margin: -4px 24px 17px 0;
+}
+
+@media (max-width: 800px) {
+  .collaboration {
+    grid-template-columns: 1fr;
+  }
+
+  .collaboration-image {
+    min-height: 380px;
+  }
+
+  .collaboration-copy {
+    margin: 0 auto;
+    max-width: 680px;
+    padding: 75px 30px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 560px) {
+  .collaboration-image {
+    min-height: 290px;
+  }
+
+  .collaboration-copy {
+    padding: 65px 22px;
+  }
+}
