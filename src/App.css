@@ -9,7 +9,8 @@
   justify-content: space-between;
   min-height: 88px;
   padding: 0 clamp(24px, 7vw, 112px);
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 5;
 }
 
@@ -616,6 +617,10 @@ h2 em {
     min-height: 74px;
     padding-left: 22px;
     padding-right: 22px;
+  }
+
+  html {
+    scroll-padding-top: 86px;
   }
 
   .menu-toggle {
